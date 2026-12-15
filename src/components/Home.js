@@ -1,8 +1,8 @@
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
+
 import AboutUs from "./AboutUs";
 import Header from "./Header";
-import { useNavigate } from "react-router-dom";
 import HomeContent from "./HomeContent";
 import Vision from "./Vision";
 import TempleInfo from "./TempleInfo";
@@ -13,13 +13,6 @@ import ReligiousFunctions from "./ReligiousFunctions";
 import Trustee from "./Trustee";
 
 function Home() {
-  const navigate = useNavigate();
-
-  // const goTo = (pageName) => {
-  //   alert(pageName);
-  //   navigate(`/${pageName}`);
-  // };
-
   // Autoplay plugin for Keen Slider
   const autoplay = (slider) => {
     let timeout;
@@ -31,7 +24,9 @@ function Home() {
 
     function nextTimeout() {
       clearTimeout(timeout);
+
       if (mouseOver) return;
+
       timeout = setTimeout(() => {
         slider.next();
       }, 1500);
@@ -42,12 +37,15 @@ function Home() {
         mouseOver = true;
         clearNextTimeout();
       });
+
       slider.container.addEventListener("mouseout", () => {
         mouseOver = false;
         nextTimeout();
       });
+
       nextTimeout();
     });
+
     slider.on("dragStarted", clearNextTimeout);
     slider.on("animationEnded", nextTimeout);
     slider.on("updated", nextTimeout);
@@ -58,11 +56,11 @@ function Home() {
       loop: true,
       mode: "free-snap",
       slides: {
-        perView: 1.2, // 1 full slide + 20% of next slide
-        spacing: 15, // space between slides
-        origin: "center", // center the active slide
+        perView: 1.2,
+        spacing: 15,
+        origin: "center",
       },
-      animation: { duration: 400 }, // slide speed
+      animation: { duration: 400 },
     },
     [autoplay],
   );
@@ -86,53 +84,31 @@ function Home() {
         {slides.map((img, index) => (
           <div
             key={index}
-            // className="keen-slider__slide" //THIS
-            className="keen-slider__slide flex items-center justify-center h-[180px] sm:h-[220px] md:h-[300px]" //THIS 1
-            // className="keen-slider__slide"
+            className="keen-slider__slide flex items-center justify-center h-[180px] sm:h-[220px] md:h-[300px]"
           >
             <img
               src={img}
               alt={`slide-${index}`}
-              // className="w-full h-64 object-contain bg-white rounded-lg"
-              // className="w-full max-h-full object-cover bg-white rounded-lg" //THIS
-              className="w-full h-full object bg-white rounded-lg"
-              // className="absolute inset-0 w-full h-full object-contain bg-white rounded-lg"
+              className="w-full h-full object-contain bg-white rounded-lg"
             />
           </div>
         ))}
       </div>
 
-      {/* Home Section */}
       <HomeContent />
 
-      {/* About Us Section */}
       <AboutUs />
-      {/* <Gallery /> */}
 
-      {/* Vision Section */}
       <Vision />
 
-      {/* Mission Section */}
-      {/* <Mission /> */}
-
-      {/* Temple Info Section */}
       <TempleInfo />
 
-      {/* ActivityServices */}
       <ActivityServices />
 
-      {/* VideoDiv */}
-      {/* <VideoDiv /> */}
-
-      {/* ReligiousFunctions */}
       <ReligiousFunctions />
 
-      {/* Trustee */}
       <Trustee />
 
-      <div> .</div>
-
-      {/* Footer Section */}
       <FooterSr />
     </div>
   );
