@@ -6,8 +6,11 @@ import {
 } from "react-icons/fa";
 // import logo from "../images/Sample-1.jpg"; // your logo in src/images/logo.png
 import logo from "../images/Hero-Photo.jpg"; // your logo in src/images/logo.png
+import LanguageToggle from "./LanguageToggle";
+import { useLanguage } from "../context/LanguageContext";
 
 function Header() {
+  const { t } = useLanguage();
   // fixed top-0 left-0 w-full
   return (
     // <header className="bg-white shadow-md py-3 px-4 md:px-8 lg:px-16 flex justify-between items-center">
@@ -17,7 +20,7 @@ function Header() {
         <img src={logo} alt="Logo" className="h-10 md:h-12" />
         {/* <span className="ml-2 font-bold text-xl md:text-2xl text-gray-800"> */}
         <span className="ml-2 font-bold text-xl md:text-2xl text-orange-500">
-          श्री शिव शंभो चॅरिटेबल ट्रस्ट
+          {t("trustName")}
         </span>
       </div>
 
@@ -55,6 +58,9 @@ function Header() {
           {/* <FaFacebookF className="hover:text-blue-600 transition-colors" /> */}
           <FaFacebookF className="hover:text-blue-600 transition-all drop-shadow-[0_0_6px_rgba(59,130,246,0.6)]" />
         </a>
+
+        {/* Language Toggle */}
+        <LanguageToggle />
       </div>
     </header>
   );

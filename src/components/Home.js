@@ -1,14 +1,8 @@
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import { useRef } from "react";
-// import MainImg from "../images/WideImage2.jpg";
-import MainImg from "../images/Hero-Photo-Alt.jpg";
-import slide1 from "../images/Sample-2.jpg";
-import slide2 from "../images/Sample-4.jpg";
-import slide3 from "../images/Navgrah.jpg";
 import AboutUs from "./AboutUs";
 import Header from "./Header";
-import Gallery from "./Gallery";
 import { useNavigate } from "react-router-dom";
 import HomeContent from "./HomeContent";
 import Vision from "./Vision";
@@ -74,57 +68,23 @@ function Home() {
       },
       animation: { duration: 400 }, // slide speed
     },
-    [autoplay]
+    [autoplay],
   );
 
   const importAll = (r) => r.keys().map(r);
 
   const slides = importAll(
-    require.context("../slideImg", false, /\.(png|jpe?g|webp)$/)
+    require.context("../slideImg", false, /\.(png|jpe?g|webp)$/),
   );
 
   return (
     <div className="bg-[#FFF8E7]">
       <Header />
 
-      {/* <div className="pt-8 px-4 md:pt-10 md:px-8 lg:pt-16 lg:px-16">
-        <img
-          src={MainImg}
-          alt="Hero"
-          className="w-full h-[120vh] md:h-[120vh] lg:h-[120vh] object-cover rounded-lg"
-        />
-      </div> */}
       <HeroImage />
-
-      {/* Carousel */}
-      {/* <div
-        ref={sliderRef}
-        className="keen-slider mt-8 max-w-4xl mx-auto px-4 md:px-0"
-        // className="keen-slider mt-8 max-w-4xl mx-auto px-4 md:px-0 h-[350px]"
-      >
-        {[slide1, slide2, slide3].map((img, idx) => (
-          <div
-            className="keen-slider__slide"
-            // className="keen-slider__slide flex"
-            key={idx}
-          >
-            <img
-              src={img}
-              alt={`slide ${idx + 1}`}
-              className="w-full h-64 object-cover rounded-lg shadow"
-              // className="max-h-full max-w-full object-contain bg-black rounded-lg"
-            />
-          </div>
-        ))}
-      </div> */}
 
       <div
         ref={sliderRef}
-        // className="keen-slider"
-        // className="keen-slider mt-8 max-w-4xl mx-auto px-4 md:px-0 h-[400px]"
-        // className="keen-slider mt-8 max-w-4xl mx-auto px-4 md:px-0 h-[350px]" //THIS
-        // className="keen-slider mt-8 max-w-4xl mx-auto px-4 md:px-0" //THIS 1
-        // className="keen-slider mt-8 max-w-4xl mx-auto px-4 md:px-0"  //THIS mostly
         className="keen-slider mt-8 max-w-full md:max-w-3xl mx-auto px-4"
       >
         {slides.map((img, index) => (
