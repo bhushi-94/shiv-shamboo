@@ -17,7 +17,7 @@ function ContactUs() {
   };
 
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    location.address.join(" ")
+    location.address.join(" "),
   )}`;
 
   return (

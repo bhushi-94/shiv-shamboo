@@ -8,8 +8,6 @@ import AboutUsFooter from "./components/AboutUsFooter";
 import ContactUs from "./components/ContactUs";
 
 function App() {
-  const [page, setPage] = useState("home");
-
   return (
     <Router>
       <Routes>

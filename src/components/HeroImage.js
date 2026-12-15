@@ -1,4 +1,4 @@
-import MainImg from "../images/Hero-Photo-Alt.jpg";
+// import MainImg from "../images/Hero-Photo-Alt.jpg";
 import MainVid from "../images/Hero-Video.mp4";
 
 function HeroImage() {

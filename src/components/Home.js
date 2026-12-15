@@ -1,28 +1,24 @@
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
-import { useRef } from "react";
 import AboutUs from "./AboutUs";
 import Header from "./Header";
 import { useNavigate } from "react-router-dom";
 import HomeContent from "./HomeContent";
 import Vision from "./Vision";
-import Mission from "./Mission";
 import TempleInfo from "./TempleInfo";
 import FooterSr from "./FooterSr";
 import HeroImage from "./HeroImage";
 import ActivityServices from "./ActivityServices";
 import ReligiousFunctions from "./ReligiousFunctions";
 import Trustee from "./Trustee";
-import VideoDiv from "./VideoDiv";
 
 function Home() {
-  const timer = useRef();
   const navigate = useNavigate();
 
-  const goTo = (pageName) => {
-    alert(pageName);
-    navigate(`/${pageName}`);
-  };
+  // const goTo = (pageName) => {
+  //   alert(pageName);
+  //   navigate(`/${pageName}`);
+  // };
 
   // Autoplay plugin for Keen Slider
   const autoplay = (slider) => {

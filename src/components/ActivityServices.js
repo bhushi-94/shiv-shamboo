@@ -1,6 +1,3 @@
-import Header from "./Header";
-import HeroImage from "./HeroImage";
-import FooterSr from "./FooterSr";
 import { useLanguage } from "../context/LanguageContext";
 import React from "react";
 
